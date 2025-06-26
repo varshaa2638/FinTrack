@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>FinTrack – Expense Tracker</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script defer src="{{ url_for('static', filename='script.js') }}"></script>
+</head>
+
+<body>
+    <h1>Finance Tracker</h1>
+
+    <form method="POST" action="/add">
+        <input type="date" name="date" required>
+        <input type="text" name="category" placeholder="Category" required>
+        <input type="number" name="amount" step="0.01" placeholder="Amount" required>
+        <button type="submit">Add Expense</button>
+    </form>
+
+    <h2>Expenses</h2>
+    <table>
+        <tr>
+            <th>Date</th>
+            <th>Category</th>
+            <th>Amount</th>
+            <th>Action</th>
+        </tr>
+        {% for e in expenses %}
+        <tr>
+            <td>{{ e[1] }}</td>
+            <td>{{ e[2] }}</td>
+            <td>₹{{ "%.2f"|format(e[3]) }}</td>
+            <td>
+                <form method="POST" action="/delete/{{ e[0] }}" style="display:inline;">
+                    <button type="submit">Delete</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <div class="chart-section">
+        <div class="chart-box">
+            <h2>Spending by Date</h2>
+            <canvas id="dateChart"></canvas>
+        </div>
+        <div class="chart-box">
+            <h2>Spending by Category</h2>
+            <canvas id="categoryChart"></canvas>
+        </div>
+    </div>
+</body>
+
+</html>
